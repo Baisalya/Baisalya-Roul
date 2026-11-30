@@ -130,5 +130,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Stream promo videos directly. Offline Cache Storage cannot store partial media responses.
+  if (event.request.headers.has('range') ||
+      (event.request.destination === 'video' && url.pathname.startsWith('/assets/app-promos/'))) return;
   event.respondWith(networkFirst(event.request));
 });

@@ -1418,8 +1418,8 @@
     },
     {
       "path": "devdesk/sw.js",
-      "sha256": "3e9d9bd52ee102beb09154beba66d2904f8baa6ba1771bd3b76ca1fe77ddeff6",
-      "bytes": 4576
+      "sha256": "17798c2b1825cbc148f2bbfc679049f8541d0e3fa108a9a9d431ec647d69608f",
+      "bytes": 4820
     },
     {
       "path": "devdesk/tool/.dart_tool/package_config.json",
