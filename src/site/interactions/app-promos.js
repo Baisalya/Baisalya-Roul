@@ -3,6 +3,7 @@ import { prefersReducedMotion } from '../utilities/motion.js';
 const imageDuration = 7000;
 const pausedPreviewDuration = 14000;
 const upNextSeconds = 4;
+const bufferingTimeout = 15000;
 const startingVolume = 0.35;
 const visibleStageFraction = 0.25;
 const icons = '/src/site/icons/app-promo-controls.svg';
@@ -57,6 +58,7 @@ function mountAppPromos(player, allPromos) {
   const fullscreen = get('fullscreen');
   const enableSound = get('enable-sound');
   const enableSoundLabel = enableSound.querySelector('span');
+  const retry = get('retry');
   const playlist = get('playlist');
   const app = get('app');
   const title = get('title');
@@ -69,6 +71,7 @@ function mountAppPromos(player, allPromos) {
   const nextArt = get('next-art');
   const nextTitle = get('next-title');
   const countdown = get('countdown');
+  const replay = get('replay');
   const filtersContainer = get('filters');
   const reducedMotion = prefersReducedMotion();
   const orderPromos = list => player.dataset.promoOrder === 'listed' ? [...list] : shufflePlaylist(list);
@@ -80,11 +83,13 @@ function mountAppPromos(player, allPromos) {
   let index = 0;
   let timer;
   let ticker;
+  let bufferingTimer;
   let playAttempt = 0;
   let stageVisible = !('IntersectionObserver' in window);
   let playbackBlocked = false;
   let hasPlayed = false;
   let failed = false;
+  let retryAt = null;
   let storeRoute;
   let buttons = [];
   video.volume = startingVolume;
@@ -119,8 +124,11 @@ function mountAppPromos(player, allPromos) {
   }
 
   function updatePlayback(message = '') {
-    const label = failed ? 'Retry video' : (running ? 'Pause' : 'Play');
-    setControl(play, label, running && !failed ? 'pause' : 'play');
+    const needsRetry = failed || retryAt !== null;
+    const playing = running && !video.ended && !needsRetry;
+    const label = needsRetry ? 'Retry video' : video.ended ? 'Replay video' : playing ? 'Pause' : 'Play';
+    setControl(play, label, playing ? 'pause' : 'play');
+    retry.hidden = retryAt === null;
     status.textContent = message;
     sound.disabled = current().type !== 'video';
     if (fullscreen) fullscreen.disabled = current().type !== 'video';
@@ -133,11 +141,36 @@ function mountAppPromos(player, allPromos) {
       loadingLabel.textContent = message;
       status.textContent = message;
       stage.setAttribute('aria-busy', 'true');
+      if (loading.hidden) bufferingTimer = setTimeout(onBufferingTimeout, bufferingTimeout);
     } else {
+      clearTimeout(bufferingTimer);
       if (!loading.hidden) status.textContent = '';
       stage.removeAttribute('aria-busy');
     }
     loading.hidden = !active;
+  }
+
+  function onBufferingTimeout() {
+    if (!running || !canPlayInView() || video.ended) return;
+    retryAt = video.currentTime;
+    running = false;
+    ++playAttempt;
+    video.pause();
+    setLoading(false);
+    updatePlayback('Connection stalled. Retry to continue.');
+  }
+
+  function retryCurrent() {
+    if (document.activeElement === retry) play.focus({ preventScroll: true });
+    const position = retryAt;
+    retryAt = null;
+    playbackBlocked = false;
+    running = true;
+    pausedByVisitor = false;
+    video.load();
+    video.currentTime = position;
+    updatePlayback();
+    startCurrent();
   }
 
   function renderStores(promo) {
@@ -185,11 +218,13 @@ function mountAppPromos(player, allPromos) {
   function queueNext() {
     clearSchedule();
     setLoading(false);
+    if (!failed) updatePlayback();
     if (!running || !canPlayInView()) return;
     if (canRotate()) {
       const upcoming = promos[nextIndex()];
       fillArt(nextArt, upcoming);
       nextTitle.textContent = upcoming.app + ' · ' + upcoming.title;
+      replay.hidden = failed;
       let remaining = upNextSeconds;
       countdown.textContent = remaining;
       upNext.hidden = false;
@@ -201,6 +236,7 @@ function mountAppPromos(player, allPromos) {
   function onVideoError() {
     if (failed) return;
     failed = true;
+    retryAt = null;
     setLoading(false);
     if (canRotate() && running) {
       updatePlayback('Video unavailable');
@@ -252,15 +288,25 @@ function mountAppPromos(player, allPromos) {
     clearSchedule();
     setLoading(false);
     ++playAttempt;
-    video.pause();
-    if (video.hasAttribute('src')) {
-      video.removeAttribute('src');
-      video.load();
-    }
     index = nextItem;
-    hasPlayed = false;
-    failed = false;
     const promo = current();
+    const reuseVideo = promo.type === 'video' && video.getAttribute('src') === promo.src &&
+      !failed && !video.error && retryAt === null;
+    if (reuseVideo) {
+      video.currentTime = 0;
+    } else {
+      video.pause();
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+      hasPlayed = false;
+      video.hidden = true;
+      still.hidden = !promo.poster;
+      cover.hidden = !!promo.poster;
+    }
+    failed = false;
+    retryAt = null;
     if (fromPlaybackGesture) {
       playbackBlocked = false;
       running = true;
@@ -275,9 +321,6 @@ function mountAppPromos(player, allPromos) {
     video.setAttribute('aria-label', promo.app + ' · ' + promo.title);
     if (promo.lang) video.lang = promo.lang;
     else video.removeAttribute('lang');
-    video.hidden = true;
-    still.hidden = !promo.poster;
-    cover.hidden = !!promo.poster;
     if (promo.poster) {
       still.style.backgroundImage = `url("${promo.poster}")`;
     } else {
@@ -353,7 +396,11 @@ function mountAppPromos(player, allPromos) {
   }
 
   play.addEventListener('click', () => {
-    if (failed) {
+    if (retryAt !== null) {
+      retryCurrent();
+      return;
+    }
+    if (failed || video.ended) {
       show(index, true);
       return;
     }
@@ -370,6 +417,11 @@ function mountAppPromos(player, allPromos) {
   });
   next.addEventListener('click', () => show(nextIndex(), true));
   get('skip').addEventListener('click', () => show(nextIndex(), true));
+  retry.addEventListener('click', retryCurrent);
+  replay.addEventListener('click', () => {
+    if (document.activeElement === replay) play.focus({ preventScroll: true });
+    show(index, true);
+  });
   function setMuted(muted) {
     ++playAttempt;
     video.muted = muted;
@@ -433,6 +485,7 @@ function mountAppPromos(player, allPromos) {
   });
   video.addEventListener('play', () => {
     if (!running) {
+      retryAt = null;
       running = true;
       pausedByVisitor = false;
       playbackBlocked = false;

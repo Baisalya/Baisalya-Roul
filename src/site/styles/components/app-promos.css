@@ -395,6 +395,13 @@
 .app-promos__up-next-card small, .app-promos__up-next-card strong { display: block; line-height: 1.3; }
 .app-promos__up-next-card small { color: #b7c7dd; font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .app-promos__up-next-card strong { font-size: .875rem; overflow-wrap: anywhere; }
+
+.app-promos__up-next-actions {
+    display: flex;
+    gap: .35rem;
+    justify-content: flex-end;
+}
+
 .app-promos__up-next button {
     display: inline-flex;
     align-items: center;
@@ -408,8 +415,12 @@
     font-weight: 650;
 }
 
+@container (max-width: 28rem) {
+    .app-promos__up-next-card { grid-template-columns: 3.25rem minmax(0, 1fr); gap: .4rem; padding: .45rem; }
+    .app-promos__up-next-actions { grid-column: 1 / -1; }
+}
+
 @media (max-width: 480px) {
     .app-promos__playlist { grid-auto-columns: minmax(4.1rem, 1fr); }
-    .app-promos__up-next-card { grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: .4rem; padding: .45rem; }
     .app-promos__up-next button { padding-inline: .4rem; }
 }

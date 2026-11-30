@@ -26,7 +26,7 @@
 <link href="assets/img/devdesk-logo-192.png" rel="apple-touch-icon" sizes="192x192"/>
 <link href="site.webmanifest?v=20261018.1" rel="manifest"/>
 <link href="assets/css/styles.css?v=20261018.1" rel="stylesheet"/>
-<link href="/src/site/styles/components/app-promos.css?v=7" rel="stylesheet"/>
+<link href="/src/site/styles/components/app-promos.css?v=8" rel="stylesheet"/>
 <script defer="" src="assets/js/site-config.js?v=20261018.1"></script>
 <script defer="" src="assets/js/marketing-model.js?v=20261018.1"></script>
 <script defer="" src="assets/js/search-index.js?v=20261018.1"></script>
@@ -267,6 +267,7 @@ Available for Windows and Android. <a href="downloads.html">See published builds
             <span data-promo-loading-label></span>
           </div>
           <button type="button" class="app-promos__enable-sound" data-promo-enable-sound hidden><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-play"></use></svg><span>Play with sound</span></button>
+          <button type="button" class="app-promos__enable-sound" data-promo-retry hidden>Retry</button>
           <div class="app-promos__up-next" data-promo-up-next hidden>
             <div class="app-promos__up-next-card">
               <div class="app-promos__art" data-promo-next-art></div>
@@ -274,7 +275,10 @@ Available for Windows and Android. <a href="downloads.html">See published builds
                 <small>Up next in <span data-promo-countdown>4</span>s</small>
                 <strong data-promo-next-title></strong>
               </div>
-              <button type="button" data-promo-skip><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-next"></use></svg><span>Play next</span></button>
+              <div class="app-promos__up-next-actions">
+                <button type="button" data-promo-replay>Replay</button>
+                <button type="button" data-promo-skip><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-next"></use></svg><span>Play next</span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -308,7 +312,7 @@ Available for Windows and Android. <a href="downloads.html">See published builds
   {"app":"DevDesk","title":"Developer Tools & CLI","type":"video","src":"/assets/app-promos/devdesk/shorts/developer-tools-and-cli.mp4","poster":"/assets/app-promos/devdesk/shorts/developer-tools-and-cli.poster.webp","href":"/devdesk/","lang":"en"},
   {"app":"DevDesk","title":"DevDesk in 20 Seconds","type":"video","src":"/assets/app-promos/devdesk/shorts/devdesk-quick-recap.mp4","poster":"/assets/app-promos/devdesk/shorts/devdesk-quick-recap.poster.webp","href":"/devdesk/","lang":"en"}
   ]</script>
-  <script type="module" src="/src/site/interactions/app-promos.js?v=7"></script>
+  <script type="module" src="/src/site/interactions/app-promos.js?v=8"></script>
 </section>
 <section aria-labelledby="audience-paths-heading" class="section audience-paths-section" id="start">
 <div class="section-header audience-paths-header">
