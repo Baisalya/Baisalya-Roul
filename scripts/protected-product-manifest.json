@@ -1093,8 +1093,8 @@
     },
     {
       "path": "devdesk/index.html",
-      "sha256": "e6ad30042faf8cb5ef556b1845f9f741af68ba8a713bc3de9f7867cfb1126665",
-      "bytes": 46654
+      "sha256": "297b91fb877ee7e2aedbd4a0dd5c4c41903a095e41fe9c73b65138f0a1e3a5c5",
+      "bytes": 52359
     },
     {
       "path": "devdesk/MANUAL_TABLE_OF_CONTENTS.md",
@@ -1393,8 +1393,8 @@
     },
     {
       "path": "devdesk/releases.json",
-      "sha256": "2de54a80ae583c2434f73920e38090f41c8c6b1bd5fa3e4cc3e79809209e0577",
-      "bytes": 2995
+      "sha256": "c3c1feed736feb1b41ac98ba449128d34ef23707e568499cec6c63e11870525e",
+      "bytes": 2997
     },
     {
       "path": "devdesk/robots.txt",

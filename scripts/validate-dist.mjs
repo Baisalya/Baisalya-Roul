@@ -152,22 +152,45 @@ await walk(root);
 await validateSitemaps();
 await validateReleaseManifest();
 
-const index=await readFile(path.join(root,'index.html'),'utf8');
-const promoJson = index.match(/<script type="application\/json" id="app-promo-playlist">([^<]*)<\/script>/)?.[1];
-if (!promoJson) {
-  failures.push('Production homepage is missing its app promo playlist.');
-} else {
+async function validatePromoPlaylist(file, html) {
+  const promoJson = html.match(/<script type="application\/json" id="app-promo-playlist">([^<]*)<\/script>/)?.[1];
+  if (!promoJson) {
+    failures.push(`${file} is missing its video playlist.`);
+    return [];
+  }
   const promos = JSON.parse(promoJson);
+  if (!Array.isArray(promos) || !promos.length) {
+    failures.push(`${file} has an empty or invalid video playlist.`);
+    return [];
+  }
   for (const promo of promos) {
     if (!promo.app || !promo.title || !['image', 'video'].includes(promo.type) ||
-        !promo.src?.startsWith('/assets/app-promos/') || /\.poster\.[^/]+$/i.test(promo.src)) {
-      failures.push(`Invalid app promo entry: ${JSON.stringify(promo)}`);
+        !promo.src?.startsWith('/assets/app-promos/') || /\.poster\.[^/]+$/i.test(promo.src) ||
+        /gemini[ _-]+generated/i.test([promo.title, promo.src, promo.poster].join(' '))) {
+      failures.push(`${file} has an invalid video entry: ${JSON.stringify(promo)}`);
       continue;
     }
-    await validateRef('index.html', promo.src);
-    if (promo.poster) await validateRef('index.html', promo.poster);
-    if (promo.href) await validateRef('index.html', promo.href);
+    await validateRef(file, promo.src);
+    if (promo.poster) await validateRef(file, promo.poster);
+    if (promo.href) await validateRef(file, promo.href);
   }
+  return promos;
+}
+
+const index=await readFile(path.join(root,'index.html'),'utf8');
+const homePromos = await validatePromoPlaylist('index.html', index);
+const devdesk = await readFile(path.join(root,'devdesk/index.html'),'utf8');
+const devdeskPromos = await validatePromoPlaylist('devdesk/index.html', devdesk);
+const fullDevdeskClips = homePromos.filter(promo => promo.app === 'DevDesk').map(promo => promo.src);
+for (const file of ['devdesk-complete-ad.mp4', 'devdesk-explained-full.mp4']) {
+  if (!fullDevdeskClips.includes('/assets/app-promos/devdesk/' + file)) failures.push(`Portfolio DevDesk ad missing: ${file}`);
+}
+if (fullDevdeskClips.length !== 2) failures.push('The portfolio should contain only the two complete DevDesk videos.');
+if ([...homePromos, ...devdeskPromos].some(promo => promo.app === 'DevDesk' && promo.lang !== 'en')) {
+  failures.push('DevDesk videos must be tagged as English.');
+}
+if (devdeskPromos.some(promo => promo.app !== 'DevDesk' || !promo.src?.startsWith('/assets/app-promos/devdesk/shorts/'))) {
+  failures.push('The DevDesk video library should contain only its topic clips.');
 }
 for(const expected of ['https://baisalya.com/','href="/EduSheet/"','href="/surveycam/"','href="/notivault-website/"','href="/sitesnap/"','href="/brightquest-kids/"','href="/paperaid/"','href="/journal/"']){
   if(!index.includes(expected)) failures.push(`Production root identity missing: ${expected}`);

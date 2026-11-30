@@ -1,4 +1,5 @@
 .app-promos {
+    container-type: inline-size;
     min-width: 0;
     width: min(100%, 40rem);
     padding: clamp(.65rem, 1.5vw, .95rem);
@@ -9,6 +10,18 @@
 }
 
 .app-promos [hidden] { display: none; }
+
+.app-promos--gallery {
+    width: min(100%, 68rem);
+    --border-strong: var(--border);
+    --bg-elevated: var(--surface);
+    --radius-lg: var(--radius);
+    --radius-sm: 12px;
+    --shadow-card: var(--shadow);
+    --text-muted: var(--muted);
+}
+
+.app-promos__main { min-width: 0; }
 
 .app-promos__heading {
     display: flex;
@@ -104,23 +117,126 @@
     background: radial-gradient(ellipse at 30% 10%, #345071, #121c2a 70%);
 }
 
+.app-promos__loading {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .75rem;
+    background: rgb(9 16 28 / .72);
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 650;
+    pointer-events: none;
+}
+
+.app-promos__spinner {
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 2px solid rgb(255 255 255 / .36);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: app-promo-spin .8s linear infinite;
+}
+
+@keyframes app-promo-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .app-promos__spinner { animation: none; }
+}
+
+.app-promos__details {
+    display: grid;
+    align-items: center;
+    gap: .45rem 1rem;
+    margin: .7rem .15rem .6rem;
+}
+
 .app-promos__caption {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
     gap: .15rem .65rem;
     min-width: 0;
-    margin: .75rem .15rem .45rem;
 }
 
 .app-promos__caption a { font-size: 1.125rem; font-weight: 750; text-decoration: none; overflow-wrap: anywhere; }
 .app-promos__caption a[href]:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .app-promos__caption p { font-size: .875rem; margin: 0; overflow-wrap: anywhere; }
 
+.app-promos__stores {
+    display: flex;
+    gap: .45rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.app-promos__store {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: .3rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-size: .8125rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.app-promos__store--play {
+    width: 148px;
+    background-image: url('/assets/brand/google-play-store-badge.png');
+    background-size: 114.5% auto;
+}
+
+.app-promos__store--microsoft {
+    width: 161px;
+    background-image: url('/assets/brand/microsoft-store-badge.svg');
+    background-size: 100% auto;
+}
+
+.app-promos__store span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.app-promos__store:hover,
+.app-promos__store:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .app-promos__store { background-image: none; border: 1px solid LinkText; }
+    .app-promos__store span { position: static; width: auto; height: auto; clip-path: none; }
+}
+
+@container (min-width: 36rem) {
+    .app-promos__details { grid-template-columns: minmax(0, 1fr) auto; }
+    .app-promos__stores { justify-content: flex-end; }
+}
+
 .app-promos__controls, .app-promos__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .app-promos__controls { min-height: 40px; margin: 0 .15rem .65rem; justify-content: space-between; }
 .app-promos__controls p { font-size: .8125rem; margin: 0; }
 .app-promos__controls p:empty { display: none; }
+.app-promos:has([data-promo-stage][aria-busy="true"]) [data-promo-status] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
 
 .app-promos button {
     cursor: pointer;
@@ -206,6 +322,35 @@
 .app-promos__playlist small { color: var(--text-muted); font-size: .75rem; font-weight: 500; }
 .app-promos__playlist [aria-current="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated)); }
 .app-promos__playlist :focus-visible { outline-offset: 1px; }
+
+.app-promos--gallery .app-promos__playlist { grid-auto-columns: minmax(8rem, 1fr); }
+.app-promos--gallery .app-promos__playlist button > span:not(.app-promos__art) { display: none; }
+.app-promos--gallery .app-promos__playlist small {
+    white-space: normal;
+    line-height: 1.25;
+    color: var(--text);
+}
+
+@container (min-width: 49rem) {
+    .app-promos--gallery .app-promos__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(13rem, 22%);
+        align-items: start;
+        gap: .8rem;
+    }
+    .app-promos--gallery .app-promos__playlist {
+        grid-auto-flow: row;
+        grid-auto-columns: minmax(0, 1fr);
+        max-height: 30rem;
+        overflow-y: auto;
+    }
+    .app-promos--gallery .app-promos__playlist button {
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+        align-items: center;
+        gap: .5rem;
+        min-height: 44px;
+    }
+}
 
 .app-promos__art {
     display: grid;

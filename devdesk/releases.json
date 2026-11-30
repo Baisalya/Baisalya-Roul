@@ -31,7 +31,7 @@
   },
   "platforms": {
     "android": {
-      "status": "testing",
+      "status": "available",
       "version": "1.0.4",
       "build": 5,
       "primaryUrl": "https://play.google.com/store/apps/details?id=com.baishalya.devdesk",

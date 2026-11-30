@@ -5,6 +5,25 @@ const pausedPreviewDuration = 14000;
 const upNextSeconds = 4;
 const startingVolume = 0.35;
 const visibleStageFraction = 0.25;
+const icons = '/src/site/icons/app-promo-controls.svg';
+const storeNames = { play: 'Google Play', microsoft: 'Microsoft Store' };
+const storeLinks = {
+  '/devdesk/': [
+    ['play', 'https://play.google.com/store/apps/details?id=com.baishalya.devdesk'],
+    ['microsoft', 'https://apps.microsoft.com/detail/9N8NH1LMZX1S'],
+  ],
+  '/EduSheet/': [
+    ['play', 'https://play.google.com/store/apps/details?id=com.baishalya.edusheet'],
+    ['microsoft', 'https://apps.microsoft.com/detail/9N0ZK8C31X94'],
+  ],
+  '/paperaid/': [
+    ['play', 'https://play.google.com/store/apps/details?id=com.baishalya.paperaid'],
+    ['microsoft', 'https://apps.microsoft.com/detail/9PC123WB2SDH'],
+  ],
+  '/surveycam/': [
+    ['play', 'https://play.google.com/store/apps/details?id=com.baishalya.surveycam'],
+  ],
+};
 
 /* Fisher-Yates shuffle avoiding back-to-back items from the same app. */
 function shufflePlaylist(list) {
@@ -43,15 +62,20 @@ function mountAppPromos(player, allPromos) {
   const title = get('title');
   const count = get('count');
   const status = get('status');
+  const loading = get('loading');
+  const loadingLabel = get('loading-label');
+  const stores = get('stores');
   const upNext = get('up-next');
   const nextArt = get('next-art');
   const nextTitle = get('next-title');
   const countdown = get('countdown');
   const filtersContainer = get('filters');
   const reducedMotion = prefersReducedMotion();
+  const orderPromos = list => player.dataset.promoOrder === 'listed' ? [...list] : shufflePlaylist(list);
+  const rotatePausedPreviews = player.dataset.promoAutoplay !== 'false' && !reducedMotion;
 
-  let promos = shufflePlaylist(allPromos);
-  let running = !reducedMotion;
+  let promos = orderPromos(allPromos);
+  let running = rotatePausedPreviews;
   let pausedByVisitor = false;
   let index = 0;
   let timer;
@@ -59,6 +83,9 @@ function mountAppPromos(player, allPromos) {
   let playAttempt = 0;
   let stageVisible = !('IntersectionObserver' in window);
   let playbackBlocked = false;
+  let hasPlayed = false;
+  let failed = false;
+  let storeRoute;
   let buttons = [];
   video.volume = startingVolume;
   video.muted = false;
@@ -82,7 +109,7 @@ function mountAppPromos(player, allPromos) {
   function setControl(button, label, icon) {
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.querySelector('use').setAttribute('href', '#icon-promo-' + icon);
+    button.querySelector('use').setAttribute('href', icons + '#icon-promo-' + icon);
   }
 
   function updateSound() {
@@ -92,11 +119,44 @@ function mountAppPromos(player, allPromos) {
   }
 
   function updatePlayback(message = '') {
-    setControl(play, running ? 'Pause' : 'Play', running ? 'pause' : 'play');
+    const label = failed ? 'Retry video' : (running ? 'Pause' : 'Play');
+    setControl(play, label, running && !failed ? 'pause' : 'play');
     status.textContent = message;
     sound.disabled = current().type !== 'video';
     if (fullscreen) fullscreen.disabled = current().type !== 'video';
     updateSound();
+  }
+
+  function setLoading(active) {
+    const message = active ? (hasPlayed ? 'Buffering…' : 'Loading video…') : '';
+    if (active) {
+      loadingLabel.textContent = message;
+      status.textContent = message;
+      stage.setAttribute('aria-busy', 'true');
+    } else {
+      if (!loading.hidden) status.textContent = '';
+      stage.removeAttribute('aria-busy');
+    }
+    loading.hidden = !active;
+  }
+
+  function renderStores(promo) {
+    if (storeRoute === promo.href) return;
+    storeRoute = promo.href;
+    const links = storeLinks[promo.href] ?? [];
+    stores.replaceChildren(...links.map(([store, url]) => {
+      const link = document.createElement('a');
+      const label = document.createElement('span');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = `app-promos__store app-promos__store--${store}`;
+      label.textContent = storeNames[store];
+      link.append(label);
+      link.setAttribute('aria-label', `Install ${promo.app} from ${storeNames[store]}`);
+      return link;
+    }));
+    stores.hidden = links.length === 0;
   }
 
   function clearSchedule() {
@@ -117,13 +177,14 @@ function mountAppPromos(player, allPromos) {
   }
 
   function schedulePreview() {
-    if (canRotate() && pausedByVisitor && !reducedMotion && canPlayInView()) {
+    if (canRotate() && pausedByVisitor && rotatePausedPreviews && canPlayInView()) {
       timer = setTimeout(() => show(nextIndex()), pausedPreviewDuration);
     }
   }
 
   function queueNext() {
     clearSchedule();
+    setLoading(false);
     if (!running || !canPlayInView()) return;
     if (canRotate()) {
       const upcoming = promos[nextIndex()];
@@ -138,6 +199,9 @@ function mountAppPromos(player, allPromos) {
   }
 
   function onVideoError() {
+    if (failed) return;
+    failed = true;
+    setLoading(false);
     if (canRotate() && running) {
       updatePlayback('Video unavailable');
       queueNext();
@@ -164,23 +228,29 @@ function mountAppPromos(player, allPromos) {
       return;
     }
     const attempt = ++playAttempt;
-    if (!video.hasAttribute('src')) video.src = promo.src;
+    const newSource = !video.hasAttribute('src');
+    if (newSource || video.readyState < video.HAVE_FUTURE_DATA) setLoading(true);
+    if (newSource) video.src = promo.src;
     if (video.ended) video.currentTime = 0;
     video.hidden = false;
     video.play().catch(error => {
       if (attempt !== playAttempt || !running) return;
       if (error.name === 'NotAllowedError') {
+        setLoading(false);
         running = false;
         playbackBlocked = true;
         updatePlayback();
       } else if (error.name !== 'AbortError') {
         onVideoError();
+      } else {
+        setLoading(false);
       }
     });
   }
 
   function show(nextItem, fromPlaybackGesture = false) {
     clearSchedule();
+    setLoading(false);
     ++playAttempt;
     video.pause();
     if (video.hasAttribute('src')) {
@@ -188,6 +258,8 @@ function mountAppPromos(player, allPromos) {
       video.load();
     }
     index = nextItem;
+    hasPlayed = false;
+    failed = false;
     const promo = current();
     if (fromPlaybackGesture) {
       playbackBlocked = false;
@@ -198,8 +270,11 @@ function mountAppPromos(player, allPromos) {
     if (promo.href) app.href = promo.href;
     else app.removeAttribute('href');
     title.textContent = promo.title;
+    renderStores(promo);
     count.textContent = `${index + 1} of ${promos.length}`;
     video.setAttribute('aria-label', promo.app + ' · ' + promo.title);
+    if (promo.lang) video.lang = promo.lang;
+    else video.removeAttribute('lang');
     video.hidden = true;
     still.hidden = !promo.poster;
     cover.hidden = !!promo.poster;
@@ -213,7 +288,7 @@ function mountAppPromos(player, allPromos) {
       if (itemIndex === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     });
-    updatePlayback(pausedByVisitor && canRotate() && !reducedMotion ? 'Paused · previews rotate' : '');
+    updatePlayback(pausedByVisitor && canRotate() && rotatePausedPreviews ? 'Paused · previews rotate' : '');
     startCurrent();
   }
 
@@ -233,8 +308,11 @@ function mountAppPromos(player, allPromos) {
       label.textContent = promo.app;
       clipTitle.textContent = promo.title;
       langBadge.className = 'app-promos__lang-badge';
-      langBadge.textContent = promo.lang === 'hi' ? 'हिंदी' : 'EN';
-      button.append(art, label, clipTitle, langBadge);
+      if (promo.lang === 'hi' || promo.lang === 'en') {
+        langBadge.textContent = promo.lang === 'hi' ? 'हिंदी' : 'EN';
+      }
+      button.append(art, label, clipTitle);
+      if (langBadge.textContent) button.append(langBadge);
       item.append(button);
       playlist.append(item);
       button.addEventListener('click', () => show(itemIndex, true));
@@ -249,7 +327,7 @@ function mountAppPromos(player, allPromos) {
 
     if (!filtered.length) return;
 
-    promos = shufflePlaylist(filtered);
+    promos = orderPromos(filtered);
     index = 0;
     buildPlaylist();
 
@@ -275,14 +353,19 @@ function mountAppPromos(player, allPromos) {
   }
 
   play.addEventListener('click', () => {
+    if (failed) {
+      show(index, true);
+      return;
+    }
     running = !running;
     playbackBlocked = false;
     pausedByVisitor = !running;
     if (!running) {
       ++playAttempt;
       video.pause();
+      setLoading(false);
     }
-    updatePlayback(pausedByVisitor && canRotate() && !reducedMotion ? 'Paused · previews rotate' : '');
+    updatePlayback(pausedByVisitor && canRotate() && rotatePausedPreviews ? 'Paused · previews rotate' : '');
     startCurrent();
   });
   next.addEventListener('click', () => show(nextIndex(), true));
@@ -324,17 +407,27 @@ function mountAppPromos(player, allPromos) {
   });
   video.addEventListener('playing', () => {
     if (!running || !canPlayInView()) return;
+    hasPlayed = true;
+    setLoading(false);
     video.hidden = false;
     still.hidden = true;
     cover.hidden = true;
   });
+  function showBuffering() {
+    if (running && canPlayInView() && !playbackBlocked && !failed &&
+        !video.paused && !video.ended && video.readyState < video.HAVE_FUTURE_DATA) setLoading(true);
+  }
+  video.addEventListener('waiting', showBuffering);
+  video.addEventListener('stalled', showBuffering);
   /* Keep custom toolbar buttons synced if visitor uses native video controls */
   video.addEventListener('pause', () => {
-    if (video.ended || !canPlayInView() || !video.hasAttribute('src')) return;
+    if (!video.paused || video.ended || failed || !canPlayInView() ||
+        !video.hasAttribute('src') || video.readyState === video.HAVE_NOTHING) return;
+    setLoading(false);
     if (running) {
       running = false;
       pausedByVisitor = true;
-      updatePlayback(canRotate() && !reducedMotion ? 'Paused · previews rotate' : '');
+      updatePlayback(canRotate() && rotatePausedPreviews ? 'Paused · previews rotate' : '');
       schedulePreview();
     }
   });
@@ -346,6 +439,7 @@ function mountAppPromos(player, allPromos) {
       clearSchedule();
       updatePlayback();
     }
+    showBuffering();
   });
   video.addEventListener('volumechange', updateSound);
   video.addEventListener('ended', queueNext);
@@ -356,6 +450,7 @@ function mountAppPromos(player, allPromos) {
     if (!canPlayInView()) {
       clearSchedule();
       ++playAttempt;
+      setLoading(false);
       video.pause();
     } else if (video.ended && running) {
       queueNext();

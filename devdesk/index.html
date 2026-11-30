@@ -26,6 +26,7 @@
 <link href="assets/img/devdesk-logo-192.png" rel="apple-touch-icon" sizes="192x192"/>
 <link href="site.webmanifest?v=20261018.1" rel="manifest"/>
 <link href="assets/css/styles.css?v=20261018.1" rel="stylesheet"/>
+<link href="/src/site/styles/components/app-promos.css?v=7" rel="stylesheet"/>
 <script defer="" src="assets/js/site-config.js?v=20261018.1"></script>
 <script defer="" src="assets/js/marketing-model.js?v=20261018.1"></script>
 <script defer="" src="assets/js/search-index.js?v=20261018.1"></script>
@@ -133,7 +134,7 @@
 <a href="manual/visual-feature-guide.html">Visual tour</a>
 <a href="manual/user-manual.html">Manual</a>
 <a href="downloads.html">Downloads</a>
-<a class="nav-demo" href="downloads.html#agent-demo">Demos</a>
+<a class="nav-demo" href="#video-guides">Videos</a>
 <a href="https://baisalya.github.io/devdesk-support/" rel="noopener" target="_blank">Support</a>
 <a aria-label="Visit Baisalya.com portfolio and software hub" class="baisalya-network-link" href="https://baisalya.com/">Baisalya.com</a></nav>
 <div class="header-actions">
@@ -243,6 +244,71 @@ Available for Windows and Android. <a href="downloads.html">See published builds
 <p class="ai-boundary-note">The illustrated chat controls are from the Windows development preview. Features vary by build and platform. AI requires a provider you configure.</p>
 <p class="ai-boundary-note">For IT teams, the <a href="manual/ai-workbench.html#managed-windows-pilot">managed Windows pilot</a> supports a company-run model gateway, signed policy, and local audit events.</p>
 </div>
+</section>
+<section class="section" id="video-guides" aria-labelledby="devdesk-videos-heading">
+  <div class="section-header">
+    <span class="eyebrow">Watch DevDesk in action</span>
+    <h2 id="devdesk-videos-heading">DevDesk video guides</h2>
+    <p>Choose a short video about the workspace, AI tools, API testing or containers.</p>
+  </div>
+  <div class="app-promos app-promos--gallery" data-app-promos data-promo-order="listed" data-promo-autoplay="false" hidden>
+    <div class="app-promos__heading">
+      <strong>Choose a guide</strong>
+      <span data-promo-count></span>
+    </div>
+    <div class="app-promos__body">
+      <div class="app-promos__main">
+        <div class="app-promos__stage" data-promo-stage>
+          <div class="app-promos__cover" data-promo-cover hidden aria-hidden="true"></div>
+          <div class="app-promos__still" data-promo-still hidden aria-hidden="true"></div>
+          <video data-promo-video controls playsinline preload="none" hidden></video>
+          <div class="app-promos__loading" data-promo-loading hidden aria-hidden="true">
+            <span class="app-promos__spinner"></span>
+            <span data-promo-loading-label></span>
+          </div>
+          <button type="button" class="app-promos__enable-sound" data-promo-enable-sound hidden><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-play"></use></svg><span>Play with sound</span></button>
+          <div class="app-promos__up-next" data-promo-up-next hidden>
+            <div class="app-promos__up-next-card">
+              <div class="app-promos__art" data-promo-next-art></div>
+              <div>
+                <small>Up next in <span data-promo-countdown>4</span>s</small>
+                <strong data-promo-next-title></strong>
+              </div>
+              <button type="button" data-promo-skip><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-next"></use></svg><span>Play next</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-promos__details">
+          <div class="app-promos__caption">
+            <a data-promo-app></a>
+            <p data-promo-title></p>
+          </div>
+          <nav class="app-promos__stores" data-promo-stores hidden aria-label="Install the featured app"></nav>
+        </div>
+        <div class="app-promos__controls" data-promo-controls hidden>
+          <div class="app-promos__buttons" role="group" aria-label="Video playback">
+            <button type="button" data-promo-play aria-label="Play" title="Play"><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-play"></use></svg></button>
+            <button type="button" data-promo-next aria-label="Next" title="Next"><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-next"></use></svg></button>
+            <button type="button" data-promo-sound aria-label="Mute" title="Mute"><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-sound"></use></svg></button>
+            <button type="button" data-promo-fullscreen aria-label="Full screen" title="Full screen"><svg aria-hidden="true"><use href="/src/site/icons/app-promo-controls.svg#icon-promo-fullscreen"></use></svg></button>
+          </div>
+          <p data-promo-status role="status"></p>
+        </div>
+      </div>
+      <ul class="app-promos__playlist" data-promo-playlist hidden aria-label="Choose a DevDesk video"></ul>
+    </div>
+  </div>
+  <script type="application/json" id="app-promo-playlist">[
+  {"app":"DevDesk","title":"Workspace & Knowledge Graph","type":"video","src":"/assets/app-promos/devdesk/shorts/workspace-and-knowledge-graph.mp4","poster":"/assets/app-promos/devdesk/shorts/workspace-and-knowledge-graph.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"Knowledge Graph & Flowcharts","type":"video","src":"/assets/app-promos/devdesk/shorts/knowledge-graph-and-flowcharts.mp4","poster":"/assets/app-promos/devdesk/shorts/knowledge-graph-and-flowcharts.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"AI Harness Walkthrough","type":"video","src":"/assets/app-promos/devdesk/shorts/ai-harness.mp4","poster":"/assets/app-promos/devdesk/shorts/ai-harness.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"AI Harness & MCP","type":"video","src":"/assets/app-promos/devdesk/shorts/ai-harness-and-mcp.mp4","poster":"/assets/app-promos/devdesk/shorts/ai-harness-and-mcp.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"API Workspace","type":"video","src":"/assets/app-promos/devdesk/shorts/api-workspace.mp4","poster":"/assets/app-promos/devdesk/shorts/api-workspace.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"Docker & Kubernetes","type":"video","src":"/assets/app-promos/devdesk/shorts/docker-and-kubernetes.mp4","poster":"/assets/app-promos/devdesk/shorts/docker-and-kubernetes.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"Developer Tools & CLI","type":"video","src":"/assets/app-promos/devdesk/shorts/developer-tools-and-cli.mp4","poster":"/assets/app-promos/devdesk/shorts/developer-tools-and-cli.poster.webp","href":"/devdesk/","lang":"en"},
+  {"app":"DevDesk","title":"DevDesk in 20 Seconds","type":"video","src":"/assets/app-promos/devdesk/shorts/devdesk-quick-recap.mp4","poster":"/assets/app-promos/devdesk/shorts/devdesk-quick-recap.poster.webp","href":"/devdesk/","lang":"en"}
+  ]</script>
+  <script type="module" src="/src/site/interactions/app-promos.js?v=7"></script>
 </section>
 <section aria-labelledby="audience-paths-heading" class="section audience-paths-section" id="start">
 <div class="section-header audience-paths-header">

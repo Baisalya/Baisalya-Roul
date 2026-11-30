@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-promo-play" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M8 5.5v13l10-6.5z"/>
+  </symbol>
+  <symbol id="icon-promo-pause" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+  </symbol>
+  <symbol id="icon-promo-next" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6 6v12l9-6zM16.5 6H19v12h-2.5z"/>
+  </symbol>
+  <symbol id="icon-promo-sound" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>
+  </symbol>
+  <symbol id="icon-promo-muted" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m16 10 4 4m0-4-4 4"/>
+  </symbol>
+  <symbol id="icon-promo-fullscreen" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
+  </symbol>
+</svg>
