@@ -538,11 +538,11 @@
 
           <h3>Firebase Authentication and Cloud Firestore</h3>
           <p>
-            When configured premium, subscription, or near-live sync features are used,
-            ShopPilot bridges the verified Google identity into Firebase Authentication.
+            In cloud-enabled builds, ShopPilot can link your verified Google identity to
+            Firebase Authentication when you connect or restore your Google session.
             Firebase may store a user ID, email address, identity-provider information, and
-            authentication metadata. Cloud Firestore stores premium entitlement records and
-            access-routing metadata such as owner/staff email addresses, shop and branch IDs,
+            authentication metadata. When enabled, Cloud Firestore stores premium entitlement
+            records and access-routing metadata such as owner/staff email addresses, shop and branch IDs,
             membership status, timestamps, hashes, and delivery acknowledgements. Near-live
             business changes are encrypted by ShopPilot before the encrypted envelope is
             uploaded; routing metadata is not inside that encrypted envelope. Near-live sync
@@ -563,8 +563,9 @@
           <h3>Firebase diagnostics and remote configuration</h3>
           <p>
             On Android, iOS, and macOS release builds where Firebase is configured,
-            Crashlytics starts disabled before Dart runs and ShopPilot enables collection at
-            runtime for non-debug builds. Crashlytics may receive crash
+            Crashlytics is configured off at startup by default. ShopPilot enables collection
+            in non-debug builds after it verifies your acknowledgement of the current privacy
+            policy. Crashlytics may receive crash
             stack traces, app/device details, installation identifiers, and technical error
             context. Firebase Remote Config may receive technical request, app, device, and
             installation metadata needed to return configuration values. Crashlytics is off
