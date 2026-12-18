@@ -10,6 +10,7 @@
     <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
     <title>Brand &amp; Official Photos — Baishalya Roul (Baisalya)</title>
     <link rel="canonical" href="https://baisalya.com/brand/">
+    <link rel="preload" as="image" href="/assets/social/baishalya-github-profile.png" fetchpriority="high">
     <link rel="icon" href="/assets/brand/br-mark-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
     <meta name="thumbnail" content="https://baisalya.com/assets/social/baishalya-github-profile.png">
@@ -65,6 +66,8 @@
       "@type": "Person",
       "@id": "https://baisalya.com/#person",
       "name": "Baishalya Roul",
+      "givenName": "Baishalya",
+      "familyName": "Roul",
       "alternateName": ["Baisalya", "Baishalya", "Baisalya Roul"],
       "url": "https://baisalya.com/",
       "brand": { "@id": "https://baisalya.com/#brand" },
@@ -153,13 +156,14 @@
         .brand-kit__section { margin-top: 3rem; }
         .brand-kit__section h2 { font-size: 1.35rem; margin-bottom: 1.15rem; }
         .brand-kit__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr)); gap: 1.25rem; }
-        .brand-kit__card { margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-elevated); display: flex; flex-direction: column; }
+        .brand-kit__card { margin: 0; scroll-margin-top: 7rem; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-elevated); display: flex; flex-direction: column; }
         .brand-kit__media { aspect-ratio: 4 / 3; background: #0b1723; display: grid; place-items: center; overflow: hidden; }
         .brand-kit__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
         .brand-kit__media--contain img { object-fit: contain; object-position: center; padding: 1.25rem; }
         .brand-kit__card figcaption { padding: .95rem 1.1rem; border-top: 1px solid var(--border); display: grid; gap: .25rem; }
         .brand-kit__card strong { font-size: .95rem; color: var(--text); }
         .brand-kit__card span { font-size: .82rem; color: var(--text-muted); line-height: 1.5; }
+        .brand-kit__card a { color: var(--accent); font-size: .875rem; text-underline-offset: .2em; }
         .brand-kit__back { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1rem; color: var(--accent); font-weight: 600; text-decoration: none; }
         .brand-kit__back:hover { text-decoration: underline; }
     </style>
@@ -201,7 +205,7 @@
             <header class="brand-kit__head">
                 <span class="section-kicker">Official identity &amp; press assets</span>
                 <h1>Baishalya Roul (Baisalya) — Photos &amp; BR Brand</h1>
-                <p>Official portraits of independent software developer <strong>Baishalya Roul</strong> (also known online as <strong>Baisalya Roul</strong> / <strong>Baisalya</strong>) alongside the <strong>BR</strong> brand mark.</p>
+                <p><a href="/">Baishalya Roul</a> is the software developer behind DevDesk and SurveyCam. Baishalya publishes code as <a href="https://github.com/Baisalya">Baisalya on GitHub</a> and Android apps as <a href="https://play.google.com/store/apps/developer?id=Baisalya+Roul">Baisalya Roul on Google Play</a>.</p>
             </header>
 
             <section class="brand-kit__section" aria-labelledby="official-portraits">
@@ -214,16 +218,18 @@
                         <figcaption>
                             <strong>Baishalya Roul — Studio Portrait</strong>
                             <span>Official high-resolution headshot (1254×1254) for Baishalya Roul / Baisalya Roul.</span>
+                            <a href="/assets/social/baishalya-roul-profile.png">Open studio portrait (PNG)</a>
                         </figcaption>
                     </figure>
 
-                    <figure class="brand-kit__card">
+                    <figure class="brand-kit__card" id="developer-profile">
                         <div class="brand-kit__media">
-                            <img src="/assets/social/baishalya-github-profile.png" alt="Profile photo of Baishalya Roul (Baisalya Roul), software developer" width="460" height="460" decoding="async">
+                            <img src="/assets/social/baishalya-github-profile.png" alt="Profile photo of Baishalya Roul (Baisalya Roul), software developer" width="460" height="460" decoding="async" fetchpriority="high">
                         </div>
                         <figcaption>
                             <strong>Baishalya Roul — Developer Profile</strong>
-                            <span>Profile portrait used across GitHub (@Baisalya), Engineering Journal, and developer listings.</span>
+                            <span>Baishalya’s blue-shirt portrait for his GitHub profile (@Baisalya) and Engineering Journal.</span>
+                            <a href="/assets/social/baishalya-github-profile.png">Open blue-shirt portrait (PNG)</a>
                         </figcaption>
                     </figure>
 
