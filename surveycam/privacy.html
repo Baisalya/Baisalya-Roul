@@ -11,7 +11,7 @@
       rel="stylesheet"
     />
     <link href="assets/surveycam-logo.png" rel="icon" type="image/png" />
-    <link href="styles.css" rel="stylesheet" />
+    <link href="styles.css?v=20261221" rel="stylesheet" />
     <title>SurveyCam Privacy Policy | Baishalya Roul</title>
     <meta
       name="description"
@@ -47,7 +47,7 @@
         </a>
         <nav aria-label="SurveyCam navigation" class="nav__links">
           <a href="index.html#features">Features</a>
-          <a href="index.html#use-cases">Use cases</a>
+          <a href="index.html#plans">Plans</a>
           <a href="privacy.html">Privacy</a>
           <a href="support.html">Support</a>
           <a
@@ -71,13 +71,12 @@
       <div class="container legal">
         <span class="kicker">SurveyCam</span>
         <h1>Privacy Policy</h1>
-        <p><strong>Effective date:</strong> 24 September 2026</p>
+        <p><strong>Effective date:</strong> 21 December 2026</p>
         <p>
           SurveyCam is a field-documentation camera for photos, videos, GPS and
           timestamp overlays, notes, project folders, and PDF proof reports.
           This policy explains how the app handles those records and the
-          limited data processed when you use optional advertising or
-          subscription features.
+          data processed when you use maps, team features, advertising or subscriptions.
         </p>
 
         <h2>Your field records stay on your device</h2>
@@ -104,6 +103,12 @@
           the related feature may then be unavailable.
         </p>
 
+        <h2>Maps and location</h2>
+        <p>With coordinates enabled, Map Pin requests map tiles for the area around your location. OpenFreeMap supplies road tiles. The Satellite option requests 2021 ESA imagery through Terrascope and may fall back to the road map. These requests disclose your IP address and the requested map area to the provider. SurveyCam draws the precise pin on your phone and caches map tiles locally. Choose another template to avoid Map Pin requests.</p>
+        <h2>Business teams and report reviews</h2>
+        <p>The Business service uses Cloudflare Workers and D1 to manage seats. Team settings include a company name, logo, template, project and employee labels, and an optional site centre and radius. Linked devices receive these settings. An employee’s location is checked on the device for site warnings. A review request does not send a GPS trail.</p>
+        <p>Private invitations are single-use and expire after 24 hours. The service stores hashed identifiers for the owner and linked sessions. Keep your invitation private. An admin can remove a seat, or an employee can leave the team.</p>
+        <p>When an employee requests review, the service records a proof ID, seat identifier, submission time, capture count, decision and any retake reason. Admins can see reports and counts by employee for 30 days. Older review entries are cleared on subsequent submissions. Removing a seat also removes its review history. Report photos, PDF files and signature images are shared separately by you. Contact us about stored team data using the address below.</p>
         <h2>Optional rewarded advertising</h2>
         <p>
           SurveyCam offers optional Google AdMob rewarded ads for access to
@@ -134,7 +139,7 @@
         <p>
           Google Play processes subscription purchases, payment details, and
           restoration. SurveyCam does not receive your full payment-card
-          information. To verify Pro access, the app may send a Google Play
+          information. To verify Pro, Studio or Business access, the app may send a Google Play
           purchase token and related product or subscription identifiers to
           SurveyCam's secure entitlement-verification service. This verification
           does not upload your captured photos or videos.
@@ -203,6 +208,6 @@
         </div>
       </div>
     </footer>
-    <script defer src="site.js"></script>
+    <script defer src="site.js?v=20261221"></script>
   </body>
 </html>
