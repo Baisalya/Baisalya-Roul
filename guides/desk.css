@@ -1,0 +1,60 @@
+.prose, .card, .article-layout > * { min-width: 0; overflow-wrap: anywhere }
+.prose figure { margin: 28px 0 }
+.prose figure img { width: 100%; border-radius: 14px }
+.prose figcaption { color: #b1c5dd; font-size: .94rem }
+.hero .byline { margin-bottom: 0 }
+.tool {
+  background: linear-gradient(135deg,#102a43,#0e2034);
+  padding: clamp(16px,4vw,32px);
+  border: 1px solid #385675;
+  border-radius: 18px;
+  line-height: 1.5;
+}
+.tool fieldset { min-width: 0; margin: 0; border: 0; padding: 0 }
+.tool label, .tool legend { font-weight: 650; display: block; padding: 0; margin-bottom: 16px }
+.tool small { display: block; color: #b1c5dd; font-weight: 400; margin-top: 10px }
+.tool input, .tool textarea {
+  display: block; width: 100%; padding: 12px; margin: 8px 0;
+  border: 1px solid #4a6989; border-radius: 9px; background: #081321; color: white;
+  font: 1rem/1.5 system-ui; resize: vertical;
+}
+.tool textarea { font-family: ui-monospace, monospace }
+.tool button, .tool .result a, .tool ::file-selector-button {
+  display: inline-block; cursor: pointer; border-radius: 9px; border: 1px solid #517399;
+  padding: 11px 15px; font: 650 .96rem/1.4 system-ui; text-decoration: none;
+  color: #deedff; background: #19344e; min-height: 44px;
+}
+.tool ::file-selector-button { margin-right: 12px }
+.tool :is(button[type=submit], .result a) { background: #9bd6ff; border-color: transparent; color: #09213a }
+.tool button:hover, .tool .result a:hover { filter: brightness(1.14) }
+.tool button:disabled { opacity: .42; cursor: default }
+.tool :focus-visible { outline: 3px solid #a5e8ff; outline-offset: 3px }
+.tool ol { padding: 0 }
+.tool li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 0; font-size: .9rem }
+.tool li span { flex: 1 1 130px }
+.tool [role=status]:not(:empty) { margin-top: 20px; color: #9ef2d0 }
+.tool [role=status].error { color: #ffbcb0 }
+.tool .result > * { margin: 18px 0 0 }
+.tool .result img { display: block; max-width: 100%; max-height: 420px; border-radius: 6px }
+.tool .result pre { overflow: auto; max-height: 420px; background: #081321 }
+.tool[data-tool=qr] img { width: min(100%,300px); image-rendering: pixelated }
+.shortcuts { display: flex; gap: 12px 22px; flex-wrap: wrap; margin-top: 26px }
+.shortcuts a { font-weight: 600 }
+.section[id] { scroll-margin-top: 10px }
+#tools .card { border-top: 3px solid #81dacc }
+#tools .card .eyebrow { color: #91e0d4 }
+@media(max-width:800px) {
+  .article-layout { grid-template-columns: minmax(0,1fr) }
+  .article-layout:has(.tool) .toc { display: none }
+  .hero { padding: 32px 0 14px }
+  .hero .lede { font-size: 1.05rem }
+  .header-inner { gap: 16px }
+  .header-inner nav { gap: 12px; font-size: .93rem }
+}
+@media(max-width:450px) {
+  .tool li span { flex-basis: 100% }
+  .tool button { padding-inline: 10px }
+  .tool [type=file] { font-size: .84rem; padding: 6px }
+  .tool ::file-selector-button { padding: 8px }
+}
+@media print { .tool fieldset, .result a { display:none } }

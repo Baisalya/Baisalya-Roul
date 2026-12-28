@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://baisalya.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://baisalya.com/assets/social/baishalya-roul-profile.png</image:loc></image:image>
     <image:image><image:loc>https://baisalya.com/assets/social/baishalya-github-profile.png</image:loc></image:image>
   </url>
@@ -17,12 +17,27 @@
   </url>
   <url>
     <loc>https://baisalya.com/journal/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://baisalya.com/assets/social/baishalya-github-profile.png</image:loc></image:image>
   </url>
   <url><loc>https://baisalya.com/journal/modelbridge-openshell.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://baisalya.com/journal/xonext-rust.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://baisalya.com/guides/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://baisalya.com/guides/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/image-compressor.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/photos-to-pdf.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/gps-converter.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/qr-generator.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/json-checker.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/repeat-photo-points.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/stock-count.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/exit-ticket.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/devdesk-linked-notes.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/receipt-packet.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/video-buffering.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/offline-docs.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/pdf-offsets.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/timestamp-units.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://baisalya.com/guides/playlist-order.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://baisalya.com/guides/field-photo-report.html</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://baisalya.com/guides/weekly-teaching-plan.html</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://baisalya.com/guides/notification-history-limits.html</loc><lastmod>2026-10-07</lastmod></url>

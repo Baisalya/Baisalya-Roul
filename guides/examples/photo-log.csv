@@ -1,0 +1,4 @@
+Point,Visit,Position,Direction,Lens,Reference,Observation,File
+G02,1,Gate hinge,East,1x,Drain at lower left,Two panels absent,G02-v1-wide.jpg
+G02,2,Gate hinge,East,1x,Drain at lower left,Left panel installed,G02-v2-wide.jpg
+G03,2,South post,North,1x,Corner at right,New angle due to parked vehicle,G03-v2-wide.jpg

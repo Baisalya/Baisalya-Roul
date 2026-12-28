@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spot a seconds versus milliseconds bug | Baisalya Guides</title><meta name="description" content="Use one fixed API fixture to distinguish a timestamp unit error from a display time zone difference."><meta name="author" content="Baishalya Roul"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://baisalya.com/guides/timestamp-units.html"><meta property="og:url" content="https://baisalya.com/guides/timestamp-units.html"><link rel="stylesheet" href="/guides/guides.css"><link rel="stylesheet" href="/guides/desk.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Spot a seconds versus milliseconds bug","description":"Use one fixed API fixture to distinguish a timestamp unit error from a display time zone difference.","author":{"@type":"Person","@id":"https://baisalya.com/#person","name":"Baishalya Roul","url":"https://baisalya.com/"},"publisher":{"@id":"https://baisalya.com/#person"},"isPartOf":{"@id":"https://baisalya.com/#website"},"datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://baisalya.com/guides/timestamp-units.html","image":"https://baisalya.com/assets/social/baisalya-20261007.png"}</script><link rel="icon" href="/assets/brand/br-mark-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Baisalya">
+<meta property="og:title" content="Spot a seconds versus milliseconds bug | Baisalya Guides">
+<meta property="og:description" content="Use one fixed API fixture to distinguish a timestamp unit error from a display time zone difference.">
+<meta property="og:image" content="https://baisalya.com/assets/social/baisalya-original-chair-v4.png">
+<meta property="og:image:secure_url" content="https://baisalya.com/assets/social/baisalya-original-chair-v4.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baishalya Roul portrait — Practical software. Built around your work.">
+<meta property="article:author" content="https://baisalya.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spot a seconds versus milliseconds bug | Baisalya Guides">
+<meta name="twitter:description" content="Use one fixed API fixture to distinguish a timestamp unit error from a display time zone difference.">
+<meta name="twitter:image" content="https://baisalya.com/assets/social/baisalya-original-chair-v4.png">
+<meta name="twitter:image:alt" content="Baishalya Roul portrait — Practical software. Built around your work.">
+</head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap header-inner"><a class="brand" href="/"><img src="/assets/brand/br-mark-192.png" alt="" width="44" height="44"><span>Baisalya · Guides</span></a><nav aria-label="Primary"><a href="/#software">Software</a><a href="/guides/">Tools &amp; guides</a><a href="/#contact">Contact</a></nav></div></header><main id="main" class="wrap"><div class="hero"><span class="eyebrow">Data formats · Time</span><h1>Spot a seconds versus milliseconds bug</h1><p class="lede">Use one fixed API fixture to distinguish a timestamp unit error from a display time zone difference.</p><p class="byline">By Baishalya Roul · Updated 28 December 2026</p></div><div class="article-layout"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#fixture">Begin with one known instant</a><a href="#zone">Compare local displays</a><a href="#tests">Add three regression cases</a></aside><article class="prose"><p>The sample customer was created on 1 January 2024 in UTC. A list view shows a date in January 1970. A detail view shows the previous evening in December 2023. The two screens need different investigations.</p>
+<h2 id="fixture">Begin with one known instant</h2>
+<p>Open the <a href="examples/customer-request.json">customer fixture</a> and find <code>createdAtSeconds</code>. The field name specifies seconds. JavaScript’s numeric Date constructor expects milliseconds. Compare both inputs using an ISO string so the machine’s display zone does not affect the result.</p>
+<pre>const seconds = 1704067200
+new Date(seconds).toISOString()
+// 1970-01-20T17:21:07.200Z
+new Date(seconds * 1000).toISOString()
+// 2024-01-01T00:00:00.000Z</pre>
+<p>Convert once at the boundary where you read the response. If you store the result in a view model, name it createdAtMs. Search for any second multiplication in the renderer. Avoid guessing units by counting digits. A short number can describe a real historical value.</p>
+<h2 id="zone">Compare local displays</h2>
+<p>Take the second result and subtract five hours for a display at UTC−05:00. The calendar reads 31 December 2023 at 19:00. Add five and a half hours for UTC+05:30 and it reads 1 January 2024 at 05:30. Both represent the same instant. Decide which zone defines the report’s day before grouping rows by date.</p>
+<h2 id="tests">Add three regression cases</h2>
+<ul><li>Use zero seconds to test the epoch. A truthiness check can silently treat zero as missing.</li><li>Use the fixture above to check the conversion and a day boundary together.</li><li>Pass a missing field and verify the view shows an explicit unknown date. Converting null directly to a number can manufacture a date in 1970.</li></ul>
+<p>Run a redacted response through the <a href="json-checker.html">JSON checker</a> to see whether the field is a number, a quoted value or absent. Document the expected type alongside the units.</p></article></div></main><footer><div class="wrap"><span>© 2026 Baishalya Roul · Practical software guidance</span><a href="/privacy.html">Website privacy</a><a href="/guides/">All guides</a></div></footer></body></html>

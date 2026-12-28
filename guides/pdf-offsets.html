@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inspect a photo PDF one byte at a time | Baisalya Guides</title><meta name="description" content="Build a two-page sample and check the cross-reference offsets that let a reader find the page and image objects."><meta name="author" content="Baishalya Roul"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://baisalya.com/guides/pdf-offsets.html"><meta property="og:url" content="https://baisalya.com/guides/pdf-offsets.html"><link rel="stylesheet" href="/guides/guides.css"><link rel="stylesheet" href="/guides/desk.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Inspect a photo PDF one byte at a time","description":"Build a two-page sample and check the cross-reference offsets that let a reader find the page and image objects.","author":{"@type":"Person","@id":"https://baisalya.com/#person","name":"Baishalya Roul","url":"https://baisalya.com/"},"publisher":{"@id":"https://baisalya.com/#person"},"isPartOf":{"@id":"https://baisalya.com/#website"},"datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://baisalya.com/guides/pdf-offsets.html","image":"https://baisalya.com/assets/social/baisalya-20261007.png"}</script><link rel="icon" href="/assets/brand/br-mark-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Baisalya">
+<meta property="og:title" content="Inspect a photo PDF one byte at a time | Baisalya Guides">
+<meta property="og:description" content="Build a two-page sample and check the cross-reference offsets that let a reader find the page and image objects.">
+<meta property="og:image" content="https://baisalya.com/assets/social/baisalya-original-chair-v4.png">
+<meta property="og:image:secure_url" content="https://baisalya.com/assets/social/baisalya-original-chair-v4.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baishalya Roul portrait — Practical software. Built around your work.">
+<meta property="article:author" content="https://baisalya.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inspect a photo PDF one byte at a time | Baisalya Guides">
+<meta name="twitter:description" content="Build a two-page sample and check the cross-reference offsets that let a reader find the page and image objects.">
+<meta name="twitter:image" content="https://baisalya.com/assets/social/baisalya-original-chair-v4.png">
+<meta name="twitter:image:alt" content="Baishalya Roul portrait — Practical software. Built around your work.">
+</head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap header-inner"><a class="brand" href="/"><img src="/assets/brand/br-mark-192.png" alt="" width="44" height="44"><span>Baisalya · Guides</span></a><nav aria-label="Primary"><a href="/#software">Software</a><a href="/guides/">Tools &amp; guides</a><a href="/#contact">Contact</a></nav></div></header><main id="main" class="wrap"><div class="hero"><span class="eyebrow">File formats · PDF</span><h1>Inspect a photo PDF one byte at a time</h1><p class="lede">Build a two-page sample and check the cross-reference offsets that let a reader find the page and image objects.</p><p class="byline">By Baishalya Roul · Updated 28 December 2026</p></div><div class="article-layout"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#map">Map the objects</a><a href="#verify">Read the final pointer</a><a href="#failure">Explain an offset that drifts</a></aside><article class="prose"><p>A browser can display a PDF even when the file has a damaged cross-reference table. Some readers recover by scanning for objects. A useful test checks that a reader can jump directly to the correct byte.</p>
+<h2 id="map">Map the objects</h2>
+<p>Use <a href="photos-to-pdf.html">Photos to PDF</a> with a tall image followed by a wide image. The <a href="tool-core.js">local writer</a> assigns object 1 to the catalogue and 2 to the pages tree. Each photo adds a page, an image and a drawing stream. The first page is object 3 and the second page is object 6. The cross-reference table should contain nine entries including the reserved entry zero.</p>
+<pre>1  Catalogue → 2
+2  Pages → [3, 6]
+3  Portrait page → 4 image + 5 drawing
+6  Landscape page → 7 image + 8 drawing</pre>
+<h2 id="verify">Read the final pointer</h2>
+<p>Save the following as check.mjs beside the downloaded photos.pdf and run <code>node check.mjs</code>. This small diagnostic assumes the plain table used by this tool. Other PDF writers can use compressed cross-reference streams.</p>
+<pre>import { readFileSync } from 'node:fs'
+const bytes = readFileSync('photos.pdf')
+const text = bytes.toString('latin1')
+const tail = text.match(/startxref\s+(\d+)\s+%%EOF\s*$/)
+if (!tail) throw Error('Missing trailer')
+const rows = text.slice(Number(tail[1])).split('\n')
+if (rows[0] !== 'xref') throw Error('Wrong offset')
+console.log(rows[1])
+const page = Number(rows[8].slice(0, 10))
+console.log(text.slice(page, page + 7))</pre>
+<p>Expect <code>0 9</code> followed by <code>6 0 obj</code>. The first two lines in the table are the heading and the range. Object zero starts on row index 2, so object six starts on row index 8.</p>
+<h2 id="failure">Explain an offset that drifts</h2>
+<p>The header contains non-ASCII characters and the photo streams contain arbitrary bytes. Counting string characters before UTF-8 encoding shifts every later address. This writer counts encoded bytes and Blob sizes as it appends each part. The diagnostic uses a one-byte string mapping so its indexes line up with file offsets. Finally inspect both page orientations visually. A correct pointer can still lead to an upside-down photo.</p></article></div></main><footer><div class="wrap"><span>© 2026 Baishalya Roul · Practical software guidance</span><a href="/privacy.html">Website privacy</a><a href="/guides/">All guides</a></div></footer></body></html>
