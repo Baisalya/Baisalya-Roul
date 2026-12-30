@@ -1,3 +1,4 @@
+import { writeGallery, publishDiscovery } from './search-discovery.mjs';
 import { execFile } from 'node:child_process';
 import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import crypto from 'node:crypto';
@@ -311,7 +312,10 @@ const serverOutput=path.join(outputRoot,'server');
 await mkdir(serverOutput,{recursive:true});
 await copyFile(path.join(projectRoot,'sites-worker.js'),path.join(serverOutput,'index.js'));
 await versionHtmlFiles(outputRoot, versionMonetizationRuntime);
-await ensureSeoMetadata(outputRoot);
+
 await prepareAppPromos(outputRoot);
+await writeGallery(outputRoot);
+await ensureSeoMetadata(outputRoot);
+await publishDiscovery(outputRoot);
 await writeReleaseManifest();
 console.log('Production release build: passed');

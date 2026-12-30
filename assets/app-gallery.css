@@ -1,0 +1,29 @@
+.hero { padding: 54px 0 36px }
+.hero h1 a, h2 a { text-decoration: none; color: inherit }
+.hero h1 a:hover, h2 a:hover { color: #9bd6ff }
+.hero nav { gap: .5rem; margin-top: 26px }
+.hero nav a { background: #102137; border: 1px solid #294057; border-radius: 24px; padding: 11px 16px }
+.hero nav a:hover, article:target { border-color: #81dacc }
+.gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-bottom: 64px; align-items: start }
+article { border-radius: 20px; border: 1px solid #294057; background: #102137; overflow: hidden; scroll-margin-top: 20px }
+.art { display: block; background: #07101b; aspect-ratio: 16/9 }
+.art img { display: block; width: 100%; height: 100%; object-fit: contain }
+.art:focus-visible { outline-offset: -4px }
+.copy { padding: clamp(18px,3vw,30px); line-height: 1.6 }
+h2 { margin: 0; letter-spacing: -.025em }
+h2 a { display: flex; gap: 12px; align-items: center }
+h2 img { object-fit: contain; border-radius: 8px }
+.copy p { margin: 8px 0 16px; color: #c4d6ea }
+details { margin-top: 20px; border-top: 1px solid #294057 }
+summary { cursor: pointer; padding-top: 16px; color: #91e0d4; font-weight: 650 }
+.movie { display: flex; align-items: center; gap: 12px; margin-top: 16px; text-decoration: none; font-size: .95rem }
+.movie img { width: 84px; aspect-ratio: 16/10; object-fit: contain; background: #07101b; border-radius: 7px }
+.movie small { margin-left: auto; color: #bbcee6; white-space: nowrap }
+.movie:hover span { text-decoration: underline }
+@media(max-width:740px) {
+  .gallery { grid-template-columns: minmax(0,1fr) }
+  .hero { padding: 32px 0 }
+  nav { gap: 12px; font-size: .92rem }
+  .movie img { width: 60px }
+  .movie { gap: 8px }
+}
