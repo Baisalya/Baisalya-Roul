@@ -52,6 +52,8 @@ const imagePages = new Set(locations(images));
 for (const page of imagePages) assert(indexable.has(page), 'Image attached to a noncanonical page: ' + page);
 for (const [, src] of images.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) parsePath(src);
 const gallery = read('apps/index.html');
+assert(read('index.html').split('</head>')[0].includes('<meta name="msvalidate.01" content="23301A7798D979154FB44F50F713746D" />'),
+  'Missing Bing Webmaster Tools verification tag on the homepage');
 assert(read('index.html').includes('href="/apps/"'));
 for (const [, url] of gallery.matchAll(/(?:href|src)="(\/[^"]+)"/g)) parsePath(origin + url);
 for (const { route } of products) {
