@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>ShopPilot data export and deletion</h1>
-  <p><strong>App:</strong> ShopPilot<br><strong>Publisher:</strong> Baisalya Roul<br><strong>Last updated:</strong> 22 July 2026</p>
+  <p><strong>App:</strong> ShopPilot<br><strong>Publisher:</strong> Baisalya Roul<br><strong>Last updated:</strong> 2 January 2027</p>
 
   <div class="notice">
     ShopPilot uses Google Sign-In and does not create a separate password-based
@@ -58,6 +58,11 @@
     <li>Check other signed-in devices and remove their local workspace copies separately.</li>
   </ol>
 
+  <h2>Owner backup and version records</h2>
+  <p>Removing a local shop, disconnecting Google Drive or uninstalling ShopPilot leaves the separate Drive backup and Firebase records in place. Removing a shop version record can prevent access to its cloud copy. Keep a verified, usable copy of any data you need before requesting deletion.</p>
+  <p>To delete a shop version record, email the publisher using the request instructions below. Include the Google email used with ShopPilot, your role and the words “owner backup version records”. Specify whether you also want your Firebase account deleted. Never send passwords, recovery codes, customer details or database files.</p>
+  <p>The publisher verifies the request and handles deletion. Cloud Firestore keeps these records until the publisher processes a verified request, subject to the limited retention exceptions below. The 30-day expiry for temporary sync messages does not apply to shop version records. Deleting the records does not remove separate files in your Google Drive.</p>
+
   <h2>Request deletion of Firebase identity and cloud records</h2>
   <p>Signing out, disconnecting Google Drive, deleting a local workspace, or
   uninstalling ShopPilot does not automatically delete the linked Firebase
@@ -90,14 +95,14 @@
   </ul>
 
   <h2>Request deletion of developer-controlled data</h2>
-  <p>To request deletion of diagnostic or support data controlled by the
+  <p>To request deletion of Firebase, diagnostic or support data controlled by the
   publisher, email
   <a href="mailto:baishalya1999@gmail.com?subject=ShopPilot%20data%20deletion%20request">baishalya1999@gmail.com</a>
   with the subject <code>ShopPilot data deletion request</code>. Include:</p>
   <ul>
     <li>the Google email used with ShopPilot;</li>
     <li>whether you are an owner, staff member, or customer of a business;</li>
-    <li>the categories to delete: Firebase Authentication identity, Firestore entitlement/membership/sync records, support correspondence, diagnostic data, or Drive app-data cleanup guidance; and</li>
+    <li>the categories to delete: Firebase Authentication identity, Firestore owner backup version records, entitlement/membership/sync records, support correspondence, diagnostic data, or Drive app-data cleanup guidance; and</li>
     <li>a safe way to confirm the request.</li>
   </ul>
   <p>This web page is the public deletion-request resource for ShopPilot. Identity

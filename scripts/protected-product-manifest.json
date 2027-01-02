@@ -1833,8 +1833,8 @@
     },
     {
       "path": "shoppilot erp/data-deletion.html",
-      "sha256": "24961c9893eb53a4b032e963ce32770b84faeb72b5c6e154af4e974643f7498d",
-      "bytes": 8153
+      "sha256": "893cb8176ce3c7e85116f53ef2184dc699016fda43809b4a0c62bc90f8d23649",
+      "bytes": 9326
     },
     {
       "path": "shoppilot erp/index.html",
@@ -1853,8 +1853,8 @@
     },
     {
       "path": "shoppilot erp/privacy-policy.html",
-      "sha256": "cd8cee2a9f6489903399f9f538456fd201a6c2496bdbe590f0dd0f0aeb3ed4a6",
-      "bytes": 32479
+      "sha256": "001179cf4d3b4837aa798eee9805f0a8c8e1e044bdaf87a9d75ae079882bbd03",
+      "bytes": 33923
     },
     {
       "path": "shoppilot erp/quick-start.html",

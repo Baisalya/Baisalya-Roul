@@ -331,7 +331,7 @@
       <aside class="meta" aria-label="Policy details">
         <div>
           <strong>Effective date</strong>
-            <span>22 July 2026</span>
+            <span>2 January 2027</span>
         </div>
         <div>
           <strong>App name</strong>
@@ -528,6 +528,11 @@
             processes service and account information under its own terms and privacy policy.
           </p>
 
+          <h3>Owner cloud backup</h3>
+          <p>You can use the owner edition offline. If you turn on cloud backup, ShopPilot can save encrypted copies of shop data and supported attachments in your Google Drive, even when the app is closed. A local shop and its Google copy stay separate. To restore on another device, use the same Google account and the matching recovery code. Keep that code private. Edits on two devices do not merge automatically. This edition does not provide shared staff access.</p>
+          <p>Firebase Authentication verifies your Google identity. To detect conflicting updates, ShopPilot keeps a shop version record in Cloud Firestore under your Firebase user ID. The record uses a hash derived from the app identifier, owner email and shop ID. It stores a revision number, fingerprints of the shop registry, a random update identifier and the update status. This record contains no customer records, invoices, attachments or recovery codes.</p>
+          <p>The version record remains until the publisher processes a verified deletion request, subject to the limited exceptions described below. It has no automatic 30-day expiry. Disconnecting Drive or uninstalling the app leaves the record in place. See the deletion instructions before removing it because removal can affect access to existing backups.</p>
+
           <h3>Team and branch sync</h3>
           <p>
             If you use owner/staff or branch sync features, records may be exchanged between
@@ -650,7 +655,7 @@
             data, use the app's reset/delete controls where available or uninstall the app.
             To remove cloud data, delete the ShopPilot files and folders from your Google
             Drive and disconnect ShopPilot in your Google Account permissions. To request
-            deletion of Firebase Authentication, Firestore identity/membership or entitlement
+            deletion of Firebase Authentication, Firestore shop version, identity/membership or entitlement
             records, diagnostic data, or support data controlled by the Developer, email
             <a href="mailto:baishalya1999@gmail.com?subject=ShopPilot%20data%20deletion%20request">baishalya1999@gmail.com</a>
             with the subject "ShopPilot data deletion request". Include the Google email
